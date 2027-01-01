@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESC AI | The stop key for robot AI</title>
+<meta name="claude:search" content="Company website for ESC AI, pronounced Escape AI, an early-stage startup building a safety layer for robot AI. Explains the threat model for robot AI, the market for industrial, service and surgical robots, the open-world operating room simulator used for research, the two products and how to get in touch. White and navy landing page with a robot-arm key logo.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="ESC AI is an early-stage startup building the safety layer between robot AI and the people around it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ESC AI | The stop key for robot AI">
+<meta property="og:description" content="An early-stage startup building the safety layer between robot AI and the people around it.">
+<meta property="og:url" content="https://escai.me/">
+<meta property="og:image" content="https://escai.me/assets/social.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://escai.me/">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="navwrap">
+<a class="wordmark" href="#main" aria-label="ESC AI home"><img class="for-light" src="assets/lockup.svg" alt="ESC AI"><img class="for-dark" src="assets/lockup-dark.svg" alt="ESC AI"></a>
+<nav aria-label="Main navigation"><a href="#threats">Threats</a><a href="#market">Market</a><a href="#research">Research</a><a href="#products">Products</a><a href="#contact">Contact</a></nav>
+<button class="theme" id="theme" type="button">Dark theme</button>
+</div></header>
+<main id="main">
+
+<section class="hero shell" aria-labelledby="hero-heading">
+<div class="heroText">
+<h1 id="hero-heading">Always an ESC.</h1>
+<p class="tagline">The stop key for robot AI.</p>
+<p class="lead">Robots are starting to act on AI. We are building the safety layer that checks an AI command before the robot moves, and keeps people in control.</p>
+<div class="actions"><a class="button" href="#threats">See the threats</a><a class="link" href="#research">Step inside the simulator</a></div>
+<p class="say">ESC AI is pronounced “Escape AI”.</p>
+</div>
+<figure class="heroMark"><img class="for-light" src="assets/symbol.svg" alt="ESC AI symbol: a robot arm inside an esc key"><img class="for-dark" src="assets/symbol-dark.svg" alt="ESC AI symbol: a robot arm inside an esc key"></figure>
+</section>
+
+<section id="threats" class="surface"><div class="shell standard">
+<div class="two">
+<div>
+<h2>What if the screen freezes while the robot keeps moving?</h2>
+<p>A robot’s operator often works through a screen and a stream of commands. If either one is wrong, the robot can still move.</p>
+<p>A frozen picture can look live. The operator keeps working from what the screen shows, and the robot is somewhere else.</p>
+</div>
+<div>
+<div class="feeds">
+<div class="feed"><b>What the operator sees</b><svg viewBox="0 0 320 210" role="img" aria-label="Console view with the instrument held in one place"><rect width="320" height="210" fill="#5d2b31"/><path d="M0 150C60 118 108 172 170 148S270 116 320 140V210H0Z" fill="#8d4247"/><path d="M0 178C80 158 140 196 214 176S290 166 320 174V210H0Z" fill="#a8565a"/><circle cx="246" cy="126" r="30" fill="none" stroke="#ffd0c4" stroke-width="2" stroke-dasharray="5 5"/><path d="M222 132C236 118 254 138 270 120" fill="none" stroke="#e0464a" stroke-width="8" stroke-linecap="round"/><g id="tool-seen"><path d="M-40 -14L92 74" stroke="#c9d6da" stroke-width="15"/><path d="M-40 -14L92 74" stroke="#eef4f5" stroke-width="5"/><path d="M90 66L124 78L96 82Z M86 76L112 100L84 86Z" fill="#eef4f5"/><circle cx="90" cy="75" r="7" fill="#6f858d"/></g></svg></div>
+<div class="feed"><b>Where the instrument is</b><svg viewBox="0 0 320 210" role="img" aria-label="Actual instrument moving toward a blood vessel"><rect width="320" height="210" fill="#5d2b31"/><path d="M0 150C60 118 108 172 170 148S270 116 320 140V210H0Z" fill="#8d4247"/><path d="M0 178C80 158 140 196 214 176S290 166 320 174V210H0Z" fill="#a8565a"/><circle cx="246" cy="126" r="30" fill="none" stroke="#ffd0c4" stroke-width="2" stroke-dasharray="5 5"/><path d="M222 132C236 118 254 138 270 120" fill="none" stroke="#e0464a" stroke-width="8" stroke-linecap="round"/><g id="tool-real"><path d="M-40 -14L92 74" stroke="#c9d6da" stroke-width="15"/><path d="M-40 -14L92 74" stroke="#eef4f5" stroke-width="5"/><path d="M90 66L124 78L96 82Z M86 76L112 100L84 86Z" fill="#eef4f5"/><circle cx="90" cy="75" r="7" fill="#6f858d"/></g></svg></div>
+</div>
+<div class="feedbar"><p id="freeze-note" role="status">The view is frozen. The instrument is still moving.</p><button class="small" id="freeze" type="button">Restore the view</button></div>
+<p class="fine">Illustration only. Not a recording of a real system or procedure.</p>
+</div>
+</div>
+<div class="three">
+<div><h3>Commands can be hijacked</h3><p>In 2015, researchers attacked a research robot over its network. They made it ignore or override the operator’s commands.</p><p class="fine"><a href="https://arxiv.org/abs/1504.04339">Bonaci et al., 2015</a>. Raven II, a research robot for surgery.</p></div>
+<div><h3>AI can be misled by what it sees</h3><p>In 2026, small changes to the camera image cut the success rate of AI-driven robot subtasks by 61% on average.</p><p class="fine"><a href="https://arxiv.org/abs/2606.11535">Jin et al., 2026</a>. Surgical subtasks, 620 physical experiments in a laboratory, with attackers who had inside knowledge of the model.</p></div>
+<div><h3>Stopping is not always safe</h3><p>An abrupt stop in the middle of a task carries its own risk. A guardrail has to judge when to warn, when to slow down and when to stop.</p><p class="fine">This is the design problem we work on.</p></div>
+</div>
+<div class="model">
+<h2>Six ways to take over a robot’s next move</h2>
+<p class="intro">Our threat model maps 29 threats in eight groups, from the operator’s console to the AI model itself. Six of them lead straight to the command that moves the robot.</p>
+<figure class="diagram"><svg class="dia d-wide" viewBox="0 0 1180 398" role="img" aria-label="Six attack paths, through the command channel, link timing, camera video, documents and voice, the AI model and the command source, meet in one movement command. An esc key sits between that command and the robot."><g class="d-ic" transform="translate(2 22)"><path d="M12 3v6M5 21v-6h14v6M12 9v6"/><rect x="9" y="1" width="6" height="5"/><rect x="2" y="18" width="6" height="5"/><rect x="16" y="18" width="6" height="5"/></g><text class="d-t" x="46" y="33" text-anchor="start">Command channel</text><text class="d-a" x="46" y="54" text-anchor="start">Forge</text><path class="d-flow" d="M262 34C400 34 410 199 530 199"/><g class="d-ic" transform="translate(2 88)"><circle cx="12" cy="13" r="9"/><path d="M12 8v5l3 2M9 1h6"/></g><text class="d-t" x="46" y="99" text-anchor="start">Link timing</text><text class="d-a" x="46" y="120" text-anchor="start">Delay</text><path class="d-flow" d="M262 100C400 100 410 199 530 199"/><g class="d-ic" transform="translate(2 154)"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 11l7-4v10l-7-4z"/></g><text class="d-t" x="46" y="165" text-anchor="start">Camera video</text><text class="d-a" x="46" y="186" text-anchor="start">Perturb</text><path class="d-flow" d="M262 166C400 166 410 199 530 199"/><g class="d-ic" transform="translate(2 220)"><path d="M5 2h10l4 4v16H5zM15 2v4h4M9 12h6M9 16h6"/></g><text class="d-t" x="46" y="231" text-anchor="start">Documents and voice</text><text class="d-a" x="46" y="252" text-anchor="start">Jailbreak</text><path class="d-flow" d="M262 232C400 232 410 199 530 199"/><g class="d-ic" transform="translate(2 286)"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></g><text class="d-t" x="46" y="297" text-anchor="start">AI model</text><text class="d-a" x="46" y="318" text-anchor="start">Backdoor</text><path class="d-flow" d="M262 298C400 298 410 199 530 199"/><g class="d-ic" transform="translate(2 352)"><circle cx="12" cy="8" r="5"/><path d="M3 22c1-6 5-8 9-8s8 2 9 8"/></g><text class="d-t" x="46" y="363" text-anchor="start">Command source</text><text class="d-a" x="46" y="384" text-anchor="start">Spoof</text><path class="d-flow" d="M262 364C400 364 410 199 530 199"/><path class="d-head" d="M523 192L534 199L523 206"/><rect class="d-dark" x="536" y="146" width="206" height="106" rx="4"/><text class="d-w" x="639" y="193" text-anchor="middle">One movement</text><text class="d-w" x="639" y="218" text-anchor="middle">command</text><path class="d-line" d="M742 199H812M916 199H976"/><path class="d-head" d="M799 192L810 199L799 206"/><path class="d-head" d="M965 192L976 199L965 206"/><g transform="translate(814 147) scale(1)"><path class="d-key" d="M14 0H86Q96 0 97 10L102 92Q102 104 90 104H10Q-2 104 -2 92L3 10Q4 0 14 0Z"/><text class="d-keyt" x="50" y="63" text-anchor="middle">esc</text></g><rect class="d-box" x="978" y="146" width="200" height="106" rx="4"/><text class="d-t" x="1078" y="193" text-anchor="middle">The robot</text><text class="d-s" x="1078" y="217" text-anchor="middle">moves</text></svg><svg class="dia d-tall" viewBox="0 0 352 616" role="img" aria-label="Six attack paths, through the command channel, link timing, camera video, documents and voice, the AI model and the command source, meet in one movement command. An esc key sits between that command and the robot."><g class="d-ic" transform="translate(2 12)"><path d="M12 3v6M5 21v-6h14v6M12 9v6"/><rect x="9" y="1" width="6" height="5"/><rect x="2" y="18" width="6" height="5"/><rect x="16" y="18" width="6" height="5"/></g><text class="d-t" x="42" y="23" text-anchor="start">Command channel</text><text class="d-a" x="42" y="42" text-anchor="start">Forge</text><path class="d-flow" d="M218 24H300"/><g class="d-ic" transform="translate(2 66)"><circle cx="12" cy="13" r="9"/><path d="M12 8v5l3 2M9 1h6"/></g><text class="d-t" x="42" y="77" text-anchor="start">Link timing</text><text class="d-a" x="42" y="96" text-anchor="start">Delay</text><path class="d-flow" d="M218 78H300"/><g class="d-ic" transform="translate(2 120)"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 11l7-4v10l-7-4z"/></g><text class="d-t" x="42" y="131" text-anchor="start">Camera video</text><text class="d-a" x="42" y="150" text-anchor="start">Perturb</text><path class="d-flow" d="M218 132H300"/><g class="d-ic" transform="translate(2 174)"><path d="M5 2h10l4 4v16H5zM15 2v4h4M9 12h6M9 16h6"/></g><text class="d-t" x="42" y="185" text-anchor="start">Documents and voice</text><text class="d-a" x="42" y="204" text-anchor="start">Jailbreak</text><path class="d-flow" d="M218 186H300"/><g class="d-ic" transform="translate(2 228)"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></g><text class="d-t" x="42" y="239" text-anchor="start">AI model</text><text class="d-a" x="42" y="258" text-anchor="start">Backdoor</text><path class="d-flow" d="M218 240H300"/><g class="d-ic" transform="translate(2 282)"><circle cx="12" cy="8" r="5"/><path d="M3 22c1-6 5-8 9-8s8 2 9 8"/></g><text class="d-t" x="42" y="293" text-anchor="start">Command source</text><text class="d-a" x="42" y="312" text-anchor="start">Spoof</text><path class="d-flow" d="M218 294H300"/><path class="d-flow" d="M300 24V346"/><path class="d-head" d="M293 341L300 352L307 341"/><rect class="d-dark" x="60" y="354" width="290" height="62" rx="4"/><text class="d-w" x="205" y="392" text-anchor="middle">One movement command</text><path class="d-line" d="M205 416V446M205 528V556"/><path class="d-head" d="M198 433L205 444L212 433"/><path class="d-head" d="M198 545L205 556L212 545"/><g transform="translate(166 448) scale(0.77)"><path class="d-key" d="M14 0H86Q96 0 97 10L102 92Q102 104 90 104H10Q-2 104 -2 92L3 10Q4 0 14 0Z"/><text class="d-keyt" x="50" y="63" text-anchor="middle">esc</text></g><rect class="d-box" x="60" y="558" width="290" height="56" rx="4"/><text class="d-t" x="205" y="593" text-anchor="middle">The robot moves</text></svg></figure>
+<dl class="paths">
+<div><dt>Forge</dt><dd>A fake or replayed command enters the control channel.</dd></div>
+<div><dt>Delay</dt><dd>A genuine command arrives too late to be safe.</dd></div>
+<div><dt>Perturb</dt><dd>Small changes to the video steer the AI the wrong way.</dd></div>
+<div><dt>Jailbreak</dt><dd>Instructions hidden in a document or a voice input change the AI’s plan.</dd></div>
+<div><dt>Backdoor</dt><dd>A tampered or outdated AI model is loaded onto the system.</dd></div>
+<div><dt>Spoof</dt><dd>An AI command passes itself off as the operator’s.</dd></div>
+</dl>
+<p class="loop">However the attack starts, it has to become a movement. That is where we put the ESC key.</p>
+<p class="fine">ESC AI threat model, December 2026. Testing is at an early stage, and most of these threats have not been measured yet.</p>
+</div>
+</div></section>
+
+<section id="market" class="evidence"><div class="shell standard">
+<h2>Robots are already at work. AI is arriving next.</h2>
+<p class="intro">They build cars, move goods through warehouses and assist in surgery. As AI starts to drive them, each one needs a way to be stopped safely.</p>
+<div class="three">
+<div><p class="num">5 million</p><p>industrial robots working in factories worldwide in 2025, up 9% in a year.</p><p class="fine"><a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally">International Federation of Robotics, September 2026</a></p></div>
+<div><p class="num">~250,000</p><p>professional service robots sold in 2025. Sales grew 24% in a year, led by transport and logistics.</p><p class="fine"><a href="https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent">International Federation of Robotics, September 2026</a>. Based on a sample of producers.</p></div>
+<div><p class="num">$106.69B</p><p>estimated market for industrial and service robots in 2026, forecast to reach $223.28B by 2032.</p><p class="fine"><a href="https://www.mordorintelligence.com/industry-reports/robotics-market">Mordor Intelligence</a>. Estimates vary: <a href="https://www.statista.com/outlook/tmo/robotics/worldwide?currency=USD">Statista</a> puts 2026 at $48.93B.</p></div>
+</div>
+<h3 class="bridge sub">Surgery shows where this is heading</h3>
+<dl class="lines">
+<dt>Scale</dt><dd><b>12,094 da Vinci surgical systems were installed worldwide as of 30 September 2026.</b><br>Procedures on da Vinci and Ion systems rose about 15% from the same quarter a year earlier. <a href="https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000067/q326ex-991earningsrelease.htm">Intuitive</a>. Surgical robots alone are estimated at $9.05B in 2026. <a href="https://www.mordorintelligence.com/industry-reports/surgical-robots-market">Mordor Intelligence</a></dd>
+<dt>Distance</dt><dd><b>A surgeon in Florida operated on a patient in Angola.</b><br>The 2025 prostate operation, about 7,000 miles apart, was the first in an FDA-approved human trial of transcontinental telesurgery. <a href="https://www.goodmorningamerica.com/news/story/exclusive-groundbreaking-remote-robotic-surgery-patient-africa-doctor-122946197">ABC News</a></dd>
+<dt>Autonomy</dt><dd><b>An AI system completed a key surgical phase without human help.</b><br>In 2025 research, SRT-H succeeded on all eight gallbladders it was tested on. These were animal organs outside the body. <a href="https://arxiv.org/abs/2505.10251">Kim et al., 2025</a></dd>
+<dt>Regulation</dt><dd><b>Regulators are asking for security evidence.</b><br>The FDA’s September 2026 draft guidance for robotic surgery devices covers penetration testing and risk assessment of AI features. It is not yet in effect, and it does not cover remote or autonomous robots. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/robotically-assisted-surgical-devices-premarket-submissions">FDA</a></dd>
+</dl>
+</div></section>
+
+<section id="research" class="shell standard">
+<div class="two lab">
+<div><h2>An open-world operating room, built to be broken</h2>
+<p class="intro">A guardrail has to learn from failures, and surgery is no place to collect them. So we built a simulator where anything can go wrong safely.</p>
+<p>It is an open world, not a fixed script. Walk the room as any of seven team members. Place the equipment and connect it. Follow a robot-assisted prostate operation step by step, or cause a fault and see who notices.</p></div>
+<figure><img class="capture" src="assets/or-room.jpg" width="940" height="666" loading="lazy" alt="Simulated operating room seen from above, with a robot, a console and the team"></figure>
+</div>
+<figure class="wide"><img class="capture" src="assets/or-walk.jpg" width="1190" height="580" loading="lazy" alt="Inside the simulator: team members move around a patient table with a four-arm robot"><figcaption>Scenes from our simulator. The people and the patient are computer-generated.</figcaption></figure>
+<h3 class="bridge">One room, two lines of research</h3>
+<div class="duo">
+<article><h3>Advance physical AI</h3><p>We record what a camera alone cannot show: how an instrument moves, how hard it presses, and how tissue heats up when energy is applied. Together with the camera view, this lets us study how AI should act in the physical world.</p></article>
+<article><h3>Attack it in the same room</h3><p>Freeze the view. Drop a sensor. Alter a command. The same scene becomes a security test: does the guardrail notice in time, and does it respond safely?</p></article>
+</div>
+<p class="loop">Each gap we find becomes the next scene to record and test. We keep going until we cannot find another.</p>
+<p class="fine">Early research. All patients are synthetic. Force and heat are calculated by the simulation, not measured on a device. The simulator does not control a real robot.</p>
+</section>
+
+<section id="products" class="surface"><div class="shell standard">
+<div class="two">
+<div><h2>We put an ESC key between robot AI and people.</h2>
+<p>We start with companies that build robots and the AI that drives them, then work with the places that use them.</p></div>
+<div>
+<article><h3>ESC Guard</h3><p>A guardrail for robot AI. We are building it to watch the robot’s video, its motion and the commands it receives, then warn the operator and keep a record when something does not add up. Once integrated with the robot maker’s system, it is designed to slow or stop a risky AI command. The operator’s own control stays with the operator.</p></article>
+<article><h3>ESC Assure</h3><p>Security testing for robots and the AI that drives them. We look for weaknesses in simulation, help the team fix them, then test again and document the result.</p></article>
+<p>Our vision: AI gets a body. Humans keep the key.</p>
+<p class="fine">ESC Guard is not a cleared or approved medical device and has not been used in patient care.</p>
+</div>
+</div>
+<figure class="diagram system"><h3>How ESC Guard fits in</h3><svg class="dia d-wide" viewBox="0 0 1180 402" role="img" aria-label="ESC Guard overview. AI commands pass through ESC Guard before they reach the robot. ESC Guard also watches the robot’s video and motion, warns the operator and keeps a record. The operator’s own control goes straight to the robot."><rect class="d-box" x="2" y="120" width="210" height="92" rx="4"/><text class="d-t" x="107.0" y="163.0" text-anchor="middle">Robot AI</text><text class="d-s" x="107.0" y="187.0" text-anchor="middle">plans the next move</text><rect class="d-box" x="2" y="300" width="210" height="92" rx="4"/><text class="d-t" x="107.0" y="343.0" text-anchor="middle">Operator</text><text class="d-s" x="107.0" y="367.0" text-anchor="middle">keeps the key</text><rect class="d-box" x="968" y="210" width="210" height="92" rx="4"/><text class="d-t" x="1073.0" y="253.0" text-anchor="middle">Robot</text><text class="d-s" x="1073.0" y="277.0" text-anchor="middle">acts in the real world</text><rect class="d-guard" x="440" y="96" width="300" height="140" rx="6"/><g transform="translate(462 122) scale(0.84)"><path class="d-key" d="M14 0H86Q96 0 97 10L102 92Q102 104 90 104H10Q-2 104 -2 92L3 10Q4 0 14 0Z"/><text class="d-keyt" x="50" y="63" text-anchor="middle">esc</text></g><text class="d-w" x="566" y="160" text-anchor="start">ESC Guard</text><text class="d-wg" x="566" y="186" text-anchor="start">checks each AI</text><text class="d-wg" x="566" y="206" text-anchor="start">command first</text><path class="d-line" d="M212 166H436"/><path class="d-head" d="M425 159L436 166L425 173"/><text class="d-l" x="324" y="152" text-anchor="middle">AI command</text><path class="d-line" d="M740 166H1073V206"/><path class="d-head" d="M1066 195L1073 206L1080 195"/><text class="d-l" x="870" y="152" text-anchor="middle">pass, slow or stop</text><path class="d-green" d="M212 366H1073V306"/><path class="d-ghead" d="M1066 317L1073 306L1080 317"/><text class="d-g" x="640" y="392" text-anchor="middle">The operator’s own control goes straight to the robot</text><path class="d-dash" d="M968 256H690V240"/><path class="d-head" d="M683 251L690 240L697 251"/><text class="d-l" x="840" y="280" text-anchor="middle">video and motion</text><path class="d-dash" d="M490 236V322H216"/><path class="d-head" d="M227 315L216 322L227 329"/><text class="d-l" x="350" y="310" text-anchor="middle">warning</text><path class="d-dash" d="M590 96V58"/><path class="d-head" d="M583 67L590 56L597 67"/><rect class="d-box" x="490" y="4" width="200" height="50" rx="4"/><text class="d-s" x="590" y="35" text-anchor="middle">Record of every check</text></svg><svg class="dia d-tall" viewBox="0 0 352 482" role="img" aria-label="ESC Guard overview. AI commands pass through ESC Guard before they reach the robot. ESC Guard also watches the robot’s video and motion, warns the operator and keeps a record. The operator’s own control goes straight to the robot."><rect class="d-box" x="0" y="2" width="150" height="74" rx="4"/><text class="d-t" x="75.0" y="36.0" text-anchor="middle">Robot AI</text><text class="d-s" x="75.0" y="60.0" text-anchor="middle">plans the next move</text><rect class="d-box" x="202" y="2" width="150" height="74" rx="4"/><text class="d-t" x="277.0" y="36.0" text-anchor="middle">Operator</text><text class="d-s" x="277.0" y="60.0" text-anchor="middle">keeps the key</text><path class="d-line" d="M62 76V160"/><path class="d-head" d="M55 149L62 160L69 149"/><text class="d-l" x="72" y="114" text-anchor="start">AI command</text><rect class="d-guard" x="0" y="162" width="236" height="110" rx="6"/><g transform="translate(14 182) scale(0.68)"><path class="d-key" d="M14 0H86Q96 0 97 10L102 92Q102 104 90 104H10Q-2 104 -2 92L3 10Q4 0 14 0Z"/><text class="d-keyt" x="50" y="63" text-anchor="middle">esc</text></g><text class="d-w" x="96" y="208" text-anchor="start">ESC Guard</text><text class="d-wg" x="96" y="230" text-anchor="start">checks each</text><text class="d-wg" x="96" y="249" text-anchor="start">AI command first</text><path class="d-dash" d="M218 162V80"/><path class="d-head" d="M211 91L218 80L225 91"/><text class="d-l" x="228" y="138" text-anchor="start">warning</text><path class="d-green" d="M328 76V404"/><path class="d-ghead" d="M321 393L328 404L335 393"/><text class="d-g" x="316" y="330" text-anchor="end">direct</text><text class="d-g" x="316" y="349" text-anchor="end">control</text><path class="d-line" d="M62 272V404"/><path class="d-head" d="M55 393L62 404L69 393"/><text class="d-l" x="72" y="302" text-anchor="start">pass, slow</text><text class="d-l" x="72" y="321" text-anchor="start">or stop</text><path class="d-dash" d="M172 406V276"/><path class="d-head" d="M165 287L172 276L179 287"/><text class="d-l" x="162" y="372" text-anchor="end">video,</text><text class="d-l" x="162" y="391" text-anchor="end">motion</text><rect class="d-box" x="0" y="406" width="352" height="74" rx="4"/><text class="d-t" x="176.0" y="440.0" text-anchor="middle">Robot</text><text class="d-s" x="176.0" y="464.0" text-anchor="middle">acts in the real world</text></svg><figcaption>Simplified view of the design we are building. Slowing or stopping a command requires integration with the robot maker’s system.</figcaption></figure>
+</div></section>
+
+<section id="contact" class="shell standard">
+<div class="two">
+<h2>Building or using robots? We want to hear from you.</h2>
+<div><p>We are looking for robot manufacturers, robot AI developers, hospitals and researchers to shape the first version with us.</p>
+<p><a class="mail" href="mailto:contact@escai.me">contact@escai.me</a></p>
+<p class="social"><a href="https://www.linkedin.com/company/escailabs/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a href="https://www.youtube.com/@escailabs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube</a><a href="https://github.com/esc-ai-me" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a></p></div>
+</div></section>
+</main>
+<footer><div class="shell foot"><span>ESC AI</span><span>Early-stage startup, South Korea. © 2027</span></div></footer>
+</body>
+</html>
